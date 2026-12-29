@@ -200,4 +200,8 @@ UCI Machine Learning Repository. *Human Activity Recognition Using Smartphones*.
 
 ## Lisensi
 
-Repository ini belum menetapkan lisensi. Tambahkan file lisensi jika ingin menentukan ketentuan penggunaan, modifikasi, dan distribusi kode. Periksa ketentuan dataset secara terpisah sebelum mendistribusikan file dataset.
+Proyek ini menggunakan MIT License. Kamu bebas menggunakan, menyalin, memodifikasi, dan mendistribusikan kode dalam proyek ini sesuai ketentuan lisensi.
+
+Hak cipta © 2026 Safira Khoirulanisa Salsabila.
+
+Lihat file LICENSE untuk membaca ketentuan lisensi secara lengkap.
