@@ -1,81 +1,81 @@
-# Pengenalan Aktivitas Manusia Berbasis Smartphone Menggunakan XGBoost dan Interpretasi SHAP
+# Subject-Independent Human Activity Recognition Using XGBoost with SHAP-Based Feature Interpretation
 
-Proyek ini menerapkan *machine learning* untuk mengenali aktivitas manusia (*Human Activity Recognition* atau HAR) berdasarkan data sensor smartphone. Model XGBoost digunakan untuk mengklasifikasikan enam aktivitas. Evaluasi dirancang secara *subject-independent* agar model diuji pada subjek yang tidak muncul dalam data pelatihan. SHAP digunakan untuk membantu menjelaskan kontribusi fitur terhadap prediksi model.
+This project applies machine learning to Human Activity Recognition (HAR) using smartphone sensor data. XGBoost is used to classify six physical activities. The evaluation follows a subject-independent approach, where the model is tested on subjects that are not included in the training data. SHAP is used to interpret feature contributions to the model's predictions.
 
-## Gambaran Proyek
+## Project Overview
 
-Eksperimen menggunakan pembagian data resmi dari dataset **UCI Human Activity Recognition Using Smartphones**.
+The experiment uses the official data split provided by the **UCI Human Activity Recognition Using Smartphones** dataset.
 
-| Komponen | Keterangan |
+| Component | Description |
 |---|---|
-| Data pelatihan | 7.352 observasi dari 21 subjek |
-| Data pengujian | 2.947 observasi dari 9 subjek yang tidak muncul pada data pelatihan |
-| Fitur masukan | 561 fitur hasil ekstraksi domain waktu dan frekuensi |
-| Kelas target | 6 aktivitas |
+| Training data | 7,352 observations from 21 subjects |
+| Testing data | 2,947 observations from 9 unseen subjects |
+| Input features | 561 time-domain and frequency-domain features |
+| Target classes | 6 activities |
 | Model | XGBoost |
-| Validasi | 5-fold GroupKFold berdasarkan subjek |
-| Optimasi hiperparameter | RandomizedSearchCV dengan 20 konfigurasi |
-| Interpretabilitas | Feature importance XGBoost dan SHAP TreeExplainer |
+| Validation | 5-fold GroupKFold based on subject IDs |
+| Hyperparameter optimization | RandomizedSearchCV with 20 configurations |
+| Model interpretability | XGBoost feature importance and SHAP TreeExplainer |
 
-Desain *subject-independent* memastikan bahwa data dari subjek yang sama tidak muncul sekaligus pada data pelatihan dan pengujian. Dengan demikian, evaluasi mengukur kemampuan model dalam mengenali aktivitas dari individu yang belum pernah dilihat selama pelatihan.
+The subject-independent design ensures that data from the same subject does not appear in both the training and testing sets. This allows the evaluation to measure the model's ability to recognize activities performed by individuals it has not encountered during training.
 
 ## Dataset
 
-Proyek ini menggunakan **UCI Human Activity Recognition Using Smartphones**.
+This project uses the **UCI Human Activity Recognition Using Smartphones** dataset.
 
-Tautan dataset: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
+Dataset link: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
 
-Dataset tidak disertakan dalam repository ini. Unduh file ZIP dari halaman UCI, lalu letakkan pada lokasi berikut:
+The dataset is not included in this repository. Download the ZIP archive from the UCI website and place it in the following location:
 
 ```text
 data/UCI HAR Dataset.zip
 ```
 
-Notebook akan mengekstrak arsip secara otomatis. Jika nama atau lokasi file berbeda, sesuaikan variabel `ZIP_PATH` pada bagian konfigurasi notebook.
+The notebook automatically extracts the archive. If the file name or location is different, update the `ZIP_PATH` variable in the notebook configuration section.
 
-## Aktivitas yang Diklasifikasikan
+## Activity Classes
 
-Model memprediksi enam aktivitas berikut:
+The model classifies six physical activities:
 
-1. Walking, berjalan.
-2. Walking Upstairs, berjalan menaiki tangga.
-3. Walking Downstairs, berjalan menuruni tangga.
-4. Sitting, duduk.
-5. Standing, berdiri.
-6. Laying, berbaring.
+1. Walking
+2. Walking Upstairs
+3. Walking Downstairs
+4. Sitting
+5. Standing
+6. Laying
 
-## Metodologi
+## Methodology
 
-Alur analisis dalam proyek ini terdiri atas tahapan berikut:
+The analysis workflow consists of the following steps:
 
-1. Memuat partisi data pelatihan dan pengujian resmi, termasuk fitur, label aktivitas, dan identitas subjek.
-2. Memeriksa nilai hilang, observasi duplikat, konsistensi fitur, dan kemungkinan tumpang tindih subjek.
-3. Melakukan analisis eksploratif terhadap distribusi aktivitas, distribusi subjek, dan korelasi fitur.
-4. Mengoptimalkan hiperparameter XGBoost menggunakan 5-fold GroupKFold. Identitas subjek digunakan sebagai kelompok (*group*) dan Macro-F1 menjadi metrik optimasi.
-5. Mengevaluasi model terpilih pada subjek dalam partisi pengujian resmi.
-6. Menganalisis performa setiap kelas dan confusion matrix.
-7. Menginterpretasikan model menggunakan feature importance bawaan XGBoost dan SHAP.
-8. Mengevaluasi performa model secara terpisah untuk setiap subjek pengujian.
-9. Menyimpan model terlatih dan metadata eksperimen.
+1. Load the official training and testing partitions, including features, activity labels, and subject IDs.
+2. Inspect missing values, duplicate observations, feature consistency, and potential subject overlap.
+3. Perform exploratory data analysis on activity distributions, subject distributions, and feature correlations.
+4. Optimize XGBoost hyperparameters using 5-fold GroupKFold. Subject IDs are used as grouping variables, with Macro-F1 as the optimization metric.
+5. Evaluate the selected model on subjects from the official testing partition.
+6. Analyze class-level performance and confusion matrices.
+7. Interpret the model using built-in XGBoost feature importance and SHAP.
+8. Evaluate model performance separately for each test subject.
+9. Save the trained model and experiment metadata.
 
-## Hasil Utama
+## Main Results
 
-Berdasarkan output eksperimen yang tercatat di notebook, performa model pada data uji *subject-independent* adalah sebagai berikut.
+Based on the experiment outputs recorded in the notebook, the model achieved the following performance on the subject-independent test set.
 
-| Metrik | Hasil |
+| Metric | Result |
 |---|---:|
-| Accuracy | 95,05% |
-| Balanced Accuracy | 94,92% |
-| Macro Precision | 95,19% |
-| Macro Recall | 94,92% |
-| Macro-F1 | 95,01% |
-| Weighted F1 | 95,04% |
+| Accuracy | 95.05% |
+| Balanced Accuracy | 94.92% |
+| Macro Precision | 95.19% |
+| Macro Recall | 94.92% |
+| Macro-F1 | 95.01% |
+| Weighted F1 | 95.04% |
 
-Nilai Macro-F1 validasi GroupKFold terbaik yang dilaporkan pada eksperimen adalah **0,9401**.
+The best reported GroupKFold validation Macro-F1 score was **0.9401**.
 
-### Hasil Berdasarkan Kelas
+### Class-Level Performance
 
-| Aktivitas | Precision | Recall | F1-score |
+| Activity | Precision | Recall | F1-score |
 |---|---:|---:|---:|
 | Walking | 94% | 99% | 97% |
 | Walking Upstairs | 94% | 94% | 94% |
@@ -84,125 +84,129 @@ Nilai Macro-F1 validasi GroupKFold terbaik yang dilaporkan pada eksperimen adala
 | Standing | 90% | 95% | 92% |
 | Laying | 100% | 100% | 100% |
 
-Hasil tersebut menunjukkan bahwa performa model berbeda antaraktivitas. Kelas Laying memperoleh F1-score tertinggi, sedangkan Sitting memiliki recall yang relatif lebih rendah. Hal ini menunjukkan bahwa sebagian observasi Sitting lebih sulit dikenali dengan tepat dibandingkan aktivitas lainnya.
+The results indicate that model performance varies across activity classes. Laying achieved the highest F1-score, while Sitting had a relatively lower recall. This suggests that some Sitting observations were more difficult for the model to identify correctly compared with other activities.
 
-Angka di atas merujuk pada output eksperimen yang tersedia di notebook. Hasil dapat berubah jika dataset, konfigurasi eksperimen, atau versi perangkat lunak berbeda.
+The reported values are based on the experiment outputs available in the notebook. Results may vary depending on the dataset, experimental configuration, and software versions.
 
-## Interpretasi SHAP
+## SHAP-Based Feature Interpretation
 
-Analisis SHAP menggunakan maksimal 500 observasi yang dipilih secara acak dari data pengujian dengan *random state* tetap. Kepentingan fitur global dihitung menggunakan rata-rata nilai absolut SHAP pada seluruh observasi sampel dan kelas aktivitas.
+The SHAP analysis uses up to 500 randomly selected observations from the test set with a fixed random state. Global feature importance is calculated as the mean absolute SHAP value across the sampled observations and activity classes.
 
-Sepuluh fitur dengan nilai rata-rata absolut SHAP tertinggi pada output eksperimen adalah:
+The following table presents the ten features with the highest mean absolute SHAP values in the experiment outputs.
 
-| Fitur | Mean Absolute SHAP |
+| Feature | Mean Absolute SHAP |
 |---|---:|
-| `f053_tGravityAcc-min()-X` | 0,5848 |
-| `f041_tGravityAcc-mean()-X` | 0,3586 |
-| `f303_fBodyAcc-bandsEnergy()-1,8` | 0,3181 |
-| `f010_tBodyAcc-max()-X` | 0,2455 |
-| `f054_tGravityAcc-min()-Y` | 0,2128 |
-| `f038_tBodyAcc-correlation()-X,Y` | 0,1789 |
-| `f090_tBodyAccJerk-max()-X` | 0,1714 |
-| `f057_tGravityAcc-energy()-X` | 0,1546 |
-| `f451_fBodyGyro-maxInds-Z` | 0,1452 |
-| `f275_fBodyAcc-max()-X` | 0,1429 |
+| `f053_tGravityAcc-min()-X` | 0.5848 |
+| `f041_tGravityAcc-mean()-X` | 0.3586 |
+| `f303_fBodyAcc-bandsEnergy()-1,8` | 0.3181 |
+| `f010_tBodyAcc-max()-X` | 0.2455 |
+| `f054_tGravityAcc-min()-Y` | 0.2128 |
+| `f038_tBodyAcc-correlation()-X,Y` | 0.1789 |
+| `f090_tBodyAccJerk-max()-X` | 0.1714 |
+| `f057_tGravityAcc-energy()-X` | 0.1546 |
+| `f451_fBodyGyro-maxInds-Z` | 0.1452 |
+| `f275_fBodyAcc-max()-X` | 0.1429 |
 
-Nilai absolut SHAP menunjukkan besarnya kontribusi fitur terhadap keluaran model, bukan arah pengaruhnya. SHAP summary plot untuk setiap kelas memberikan informasi tambahan mengenai arah dan sebaran kontribusi fitur.
+Absolute SHAP values indicate the magnitude of a feature's contribution to the model output, not the direction of its influence. Class-specific SHAP summary plots provide additional information about the direction and distribution of feature contributions.
 
-## Struktur Repository
+## Repository Structure
 
 ```text
 .
 ├── Subject_Independent_HAR_XGBoost_SHAP.ipynb
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── .gitignore
 └── data/
-    └── UCI HAR Dataset.zip  (letakkan secara lokal, tidak dilacak Git)
+    └── UCI HAR Dataset.zip  # Local file, not tracked by Git
 ```
 
-Saat dijalankan, notebook membuat direktori `HAR_Results/` yang berisi tabel evaluasi, visualisasi, prediksi, nilai SHAP, file model, dan metadata eksperimen.
+When executed, the notebook creates a `HAR_Results/` directory containing evaluation tables, visualizations, predictions, SHAP values, model files, and experiment metadata.
 
-## Instalasi dan Penggunaan
+## Installation and Usage
 
-Disarankan menggunakan Python versi 3.10 atau lebih baru.
+Python 3.10 or later is recommended.
 
-### 1. Kloning repository
+### 1. Clone the repository
 
 ```bash
-git clone <URL-repository-Anda>
-cd <nama-repository>
+git clone <YOUR-REPOSITORY-URL>
+cd <REPOSITORY-NAME>
 ```
 
-### 2. Buat virtual environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Aktifkan environment:
+Activate the environment:
 
 **Windows**
+
 ```bash
 .venv\Scripts\activate
 ```
 
 **macOS / Linux**
+
 ```bash
 source .venv/bin/activate
 ```
 
-### 3. Instal dependensi
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Siapkan dataset
+### 4. Prepare the dataset
 
-Unduh dataset dari UCI dan simpan sebagai:
+Download the dataset from UCI and save it as:
 
 ```text
 data/UCI HAR Dataset.zip
 ```
 
-### 5. Jalankan notebook
+### 5. Run the notebook
 
 ```bash
 jupyter lab
 ```
 
-Buka `Subject_Independent_HAR_XGBoost_SHAP.ipynb`, lalu jalankan seluruh sel secara berurutan dari awal hingga akhir.
+Open `Subject_Independent_HAR_XGBoost_SHAP.ipynb` and execute all cells sequentially, starting from the first cell.
 
-## Reprodusibilitas
+## Reproducibility
 
-Beberapa pengaturan yang digunakan dalam eksperimen:
+The experiment uses the following settings:
 
 - `RANDOM_STATE = 42`.
-- Validasi menggunakan `GroupKFold(n_splits=5)` dengan identitas subjek sebagai kelompok.
-- Subjek pada data pengujian resmi tidak digunakan dalam pelatihan maupun pemilihan hiperparameter.
-- Analisis SHAP menggunakan sampel maksimal 500 observasi uji dengan *random state* tetap.
-- Notebook menyimpan model terbaik dan metadata eksperimen di dalam direktori `HAR_Results/`.
+- Validation uses `GroupKFold(n_splits=5)` with subject IDs as grouping variables.
+- Subjects in the official test partition are excluded from model training and hyperparameter selection.
+- SHAP analysis uses up to 500 test observations with a fixed random state.
+- The notebook saves the best model and experiment metadata in the `HAR_Results/` directory.
 
-Metrik yang dilaporkan menggambarkan eksperimen ini. Hasil yang identik tidak dijamin pada seluruh versi perangkat lunak dan konfigurasi lingkungan.
+The reported metrics describe this particular experiment. Identical results are not guaranteed across different software versions and computing environments.
 
-## Batasan
+## Limitations
 
-- Eksperimen menggunakan fitur hasil ekstraksi yang disediakan dataset UCI, bukan melakukan ekstraksi fitur langsung dari sinyal sensor mentah.
-- Evaluasi terbatas pada subjek dan kondisi perekaman yang tercakup dalam dataset.
-- Interpretasi SHAP menjelaskan perilaku model yang telah dilatih. Hasilnya tidak membuktikan hubungan sebab-akibat antara fitur sensor dan aktivitas fisik.
+- The experiment uses pre-extracted features provided by the UCI dataset rather than extracting features directly from raw sensor signals.
+- Evaluation is limited to the subjects and recording conditions represented in the dataset.
+- SHAP interpretation explains the behavior of the trained model. It does not establish causal relationships between sensor features and physical activities.
 
-## Referensi
+## References
 
 Anguita, D., Ghio, A., Oneto, L., Parra, X., & Reyes-Ortiz, J. L. (2013). *A Public Domain Dataset for Human Activity Recognition Using Smartphones*. ESANN.
 
 UCI Machine Learning Repository. *Human Activity Recognition Using Smartphones*. https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
 
-## Lisensi
+## License
 
-Proyek ini menggunakan MIT License. Kamu bebas menggunakan, menyalin, memodifikasi, dan mendistribusikan kode dalam proyek ini sesuai ketentuan lisensi.
+This project is licensed under the **MIT License**.
 
-Copyrigth © 2026 Safira Khoirulanisa Salsabila.
+Copyright © 2026 Safira Khoirulanisa Salsabila.
 
-Lihat file [LICENSE](LICENSE) untuk membaca ketentuan lisensi secara lengkap.
+You are free to use, copy, modify, and distribute the code in this repository under the terms of the MIT License.
 
+See the [LICENSE](LICENSE) file for the full license text.
