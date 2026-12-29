@@ -23,15 +23,25 @@ The subject-independent design ensures that data from the same subject does not 
 
 This project uses the **UCI Human Activity Recognition Using Smartphones** dataset.
 
-Dataset link: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
+**Dataset source:**  
+https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
 
-The dataset is not included in this repository. Download the ZIP archive from the UCI website and place it in the following location:
+The dataset is not included in this repository. You must download it separately from the official UCI Machine Learning Repository.
+
+### Dataset Setup
+
+1. Download the dataset from the UCI website.
+2. Create a `data/` directory in the repository's root directory.
+3. Place the downloaded ZIP archive inside the `data/` directory.
+4. Make sure the archive path matches the following structure:
 
 ```text
 data/UCI HAR Dataset.zip
 ```
 
 The notebook automatically extracts the archive. If the file name or location is different, update the `ZIP_PATH` variable in the notebook configuration section.
+
+**Note:** The dataset is excluded from Git tracking to keep this repository lightweight. You do not need to upload the dataset to GitHub.
 
 ## Activity Classes
 
@@ -112,14 +122,19 @@ Absolute SHAP values indicate the magnitude of a feature's contribution to the m
 ## Repository Structure
 
 ```text
-.
+subject-independent-har-xgboost-shap/
 ├── Subject_Independent_HAR_XGBoost_SHAP.ipynb
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-├── .gitignore
-└── data/
-    └── UCI HAR Dataset.zip  # Local file, not tracked by Git
+└── .gitignore
+```
+
+The dataset is not stored in this repository. After downloading it, create the following local directory:
+
+```text
+data/
+└── UCI HAR Dataset.zip
 ```
 
 When executed, the notebook creates a `HAR_Results/` directory containing evaluation tables, visualizations, predictions, SHAP values, model files, and experiment metadata.
@@ -161,13 +176,17 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Prepare the dataset
+### 4. Download and prepare the dataset
 
-Download the dataset from UCI and save it as:
+Download the dataset from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones).
+
+Create a `data/` directory in the repository root and place the downloaded ZIP archive inside it:
 
 ```text
 data/UCI HAR Dataset.zip
 ```
+
+The dataset must be available locally before running the notebook. It is not included in the GitHub repository.
 
 ### 5. Run the notebook
 
