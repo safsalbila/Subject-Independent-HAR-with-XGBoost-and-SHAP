@@ -204,4 +204,5 @@ Proyek ini menggunakan MIT License. Kamu bebas menggunakan, menyalin, memodifika
 
 Copyrigth © 2026 Safira Khoirulanisa Salsabila.
 
-Lihat file `LICENSE` untuk membaca ketentuan lisensi secara lengkap.
+Lihat file [LICENSE](LICENSE) untuk membaca ketentuan lisensi secara lengkap.
+
